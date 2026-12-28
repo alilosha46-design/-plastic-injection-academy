@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142b4a">
+<title>منصتي التعليمية</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">📘 منصتي التعليمية</a><div id="headerUser"></div></header>
+<main class="container">
+<section id="authView" class="auth-layout">
+  <div class="welcome">
+    <span class="eyebrow">تعلم • اختبر • تطور</span>
+    <h1>ابدأ رحلتك التعليمية<br><em>من مكانك وفي أي وقت</em></h1>
+    <p>منصة بسيطة تجمع الدروس والفيديوهات والاختبارات في مكان واحد، وتعمل على الهاتف والكمبيوتر.</p>
+    <div class="feature-row"><span>▶ فيديوهات تعليمية</span><span>📝 اختبارات</span><span>📈 متابعة التقدم</span></div>
+  </div>
+  <div class="auth-card">
+    <div class="tabs"><button class="tab active" data-tab="login">تسجيل الدخول</button><button class="tab" data-tab="register">حساب جديد</button></div>
+    <form id="loginForm" class="auth-form">
+      <h2>أهلاً بعودتك</h2><label>البريد الإلكتروني<input name="email" type="email" required placeholder="name@example.com"></label>
+      <label>كلمة المرور<input name="password" type="password" required placeholder="8 أحرف على الأقل"></label>
+      <button class="primary">دخول إلى المنصة</button>
+    </form>
+    <form id="registerForm" class="auth-form hidden">
+      <h2>إنشاء حساب طالب</h2><label>الاسم<input name="name" required minlength="2" placeholder="اسم الطالب"></label>
+      <label>البريد الإلكتروني<input name="email" type="email" required placeholder="name@example.com"></label>
+      <label>كلمة المرور<input name="password" type="password" required minlength="8" placeholder="8 أحرف على الأقل"></label>
+      <button class="primary">إنشاء الحساب</button>
+    </form>
+    <p id="authMessage" class="message" role="status"></p>
+  </div>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="dash-head"><div><span class="eyebrow">مساحة التعلم الخاصة بك</span><h1>أهلاً، <span id="studentName">طالبنا</span> 👋</h1><p>اختر درساً وابدأ التعلم.</p></div><div class="stats"><div><strong id="lessonCount">0</strong><small>درس متاح</small></div><div><strong>24/7</strong><small>تعلم في أي وقت</small></div></div></div>
+  <div id="adminPanel" class="admin-panel hidden">
+    <h2>لوحة المدير</h2><div class="admin-stats" id="adminStats"></div>
+    <form id="lessonForm" class="admin-form"><h3>إضافة درس جديد</h3><input name="title" required placeholder="عنوان الدرس"><input name="description" placeholder="وصف مختصر"><input name="video_url" type="url" placeholder="رابط الفيديو (اختياري)"><textarea name="content" placeholder="محتوى أو شرح الدرس"></textarea><button class="primary">حفظ الدرس</button></form>
+    <p class="hint">يمكن إضافة أسئلة الاختبار عبر واجهة الإدارة البرمجية الموضحة في ملف README.</p>
+  </div>
+  <div class="section-title"><div><h2>الدروس المتاحة</h2><p>محتوى تعليمي مرتب لتتعلم خطوة بخطوة.</p></div></div>
+  <div id="lessonGrid" class="lesson-grid"></div>
+</section>
+<section id="lessonView" class="hidden">
+  <button id="backButton" class="back">→ العودة للدروس</button>
+  <article class="lesson-detail"><span class="eyebrow">درس تعليمي</span><h1 id="lessonTitle"></h1><p id="lessonDescription"></p><div id="videoWrap"></div><div id="lessonContent" class="lesson-content"></div></article>
+  <section class="quiz-card"><h2>اختبر فهمك</h2><div id="quizArea"><p>اضغط لعرض أسئلة هذا الدرس.</p><button id="loadQuiz" class="primary">ابدأ الاختبار</button></div><div id="quizResult"></div></section>
+</section>
+</main>
+<footer>© <span id="year"></span> منصتي التعليمية — تعلمك يبدأ هنا</footer>
+<script src="/app.js"></script>
+</body></html>
